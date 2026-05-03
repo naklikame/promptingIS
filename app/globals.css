@@ -350,6 +350,59 @@ body {
   text-transform: uppercase;
 }
 
+/* ── Responsive utilities ── */
+.hidden-mobile { display: flex; }
+.show-mobile   { display: none; }
+
+@media (max-width: 768px) {
+  .hidden-mobile { display: none !important; }
+  .show-mobile   { display: flex !important; }
+
+  /* Sections */
+  .section-pad {
+    padding-top: 64px !important;
+    padding-bottom: 64px !important;
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+  }
+
+  /* Glass cards full-width on mobile */
+  .glass, .glass-strong {
+    border-radius: 14px;
+  }
+
+  /* Buttons full-width in stacked CTAs */
+  .cta-group {
+    flex-direction: column;
+    width: 100%;
+  }
+  .cta-group .btn-primary,
+  .cta-group .btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Pricing cards — single column */
+  .pricing-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Option buttons — single column */
+  .options-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Progress bar in top bar */
+  .topbar-progress {
+    display: none !important;
+  }
+
+  /* Model badge in top bar */
+  .topbar-model {
+    display: none !important;
+  }
+}
+
 /* ── Pricing cards ── */
 .pricing-card {
   background: rgba(23, 23, 29, 0.8);

@@ -78,6 +78,18 @@ function OrbBackground() {
   );
 }
 
+/* ─── Mobile hook ─── */
+function useIsMobile() {
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => {
+    const check = () => setMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+  return mobile;
+}
+
 /* ─── Section observer hook ─── */
 function useInView(threshold = 0.15) {
   const ref = useRef<HTMLDivElement>(null);
@@ -95,6 +107,7 @@ function useInView(threshold = 0.15) {
 
 /* ─── Hero ─── */
 function HeroSection() {
+  const mobile = useIsMobile();
   return (
     <section
       id="about"
@@ -105,7 +118,7 @@ function HeroSection() {
         alignItems: "center",
         justifyContent: "center",
         textAlign: "center",
-        padding: "120px 24px 80px",
+        padding: mobile ? "100px 20px 60px" : "120px 24px 80px",
         position: "relative",
         zIndex: 1,
       }}
@@ -175,20 +188,22 @@ function HeroSection() {
       </p>
 
       <div
-        className="anim-blur-in"
+        className="anim-blur-in cta-group"
         style={{
           display: "flex",
-          gap: 14,
+          gap: 12,
           flexWrap: "wrap",
           justifyContent: "center",
-          marginBottom: 72,
+          marginBottom: 56,
           animationDelay: "0.6s",
+          width: mobile ? "100%" : "auto",
+          maxWidth: mobile ? 360 : "none",
         }}
       >
-        <Link href="/build" className="btn-primary" style={{ fontSize: "16px", padding: "16px 36px" }}>
+        <Link href="/build" className="btn-primary" style={{ fontSize: "16px", padding: "15px 32px" }}>
           Tvořit prompt <ArrowRight size={17} />
         </Link>
-        <a href="#example" className="btn-secondary" style={{ fontSize: "16px", padding: "16px 36px" }}>
+        <a href="#example" className="btn-secondary" style={{ fontSize: "16px", padding: "15px 32px" }}>
           Zobrazit příklad
         </a>
       </div>
@@ -236,6 +251,7 @@ function HeroSection() {
 /* ─── Příklad ─── */
 function ExampleSection() {
   const { ref, inView } = useInView();
+  const mobile = useIsMobile();
 
   return (
     <section
