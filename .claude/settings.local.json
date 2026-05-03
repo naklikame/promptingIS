@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//private/tmp/**)",
+      "Bash(npx create-next-app@latest promptapp --typescript --tailwind --app --no-src-dir --no-import-alias --yes)"
+    ]
+  }
+}
